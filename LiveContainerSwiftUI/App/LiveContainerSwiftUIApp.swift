@@ -113,10 +113,12 @@ struct LiveContainerSwiftUIApp : SwiftUI.App {
     
     var body: some Scene {
         WindowGroup(id: "Main") {
-            LCTabView()
-                .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
-                .environmentObject(DataManager.shared.model)
-                .environmentObject(LCAppSortManager.shared)
+            EggGate {
+                LCTabView()
+                    .environmentObject(DataManager.shared.model)
+                    .environmentObject(LCAppSortManager.shared)
+            }
+            .handlesExternalEvents(preferring: ["*"], allowing: ["*"])
         }
         
         if UIApplication.shared.supportsMultipleScenes, #available(iOS 16.1, *) {
